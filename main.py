@@ -92,7 +92,7 @@ def read_board():
 
 
 # Initialize Stockfish
-engine_path = "./stockfish/stockfish/stockfish-ubuntu-x86-64-avx2"
+engine_path = os.getenv("STOCKFISH_PATH")
 engine = chess.engine.SimpleEngine.popen_uci(engine_path)
 
 # Helper: Check if board has both kings
