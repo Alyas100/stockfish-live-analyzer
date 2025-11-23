@@ -13,7 +13,7 @@ A Python project that integrates the **Stockfish chess engine** with Selenium to
 
 ---
 
-## 🔧 Setup Instructions
+## Setup Instructions
 
 ### 1. Clone the repository
 
@@ -48,7 +48,7 @@ Download the latest Stockfish binary from the [official releases](https://stockf
 
 - Choose the binary executable based on your os and machine architecture
 
-- Then create a folder called Stockfish and move the executable into the current project folder or define path to where the executable located
+- Then create a folder called 'Stockfish' and move the executable into that folder. Make sure to define the path in the main file too.
 
 ---
 
@@ -56,11 +56,11 @@ Download the latest Stockfish binary from the [official releases](https://stockf
 
 This project uses Selenium + ChromeDriver to capture the live chess board from chess.com
 
-- download chromium/chrome and its exact same major version of chrome driver
+- download chromium/chrome browser
 
-- Create a 'driver' folder and add the chrome driver inside. Make sure to make it executable if using linux/macOS
+- download chrome driver in website and make sure the version is  exact same major version of the installed chrome/chromium browser, use this link if it help: https://googlechromelabs.github.io/chrome-for-testing/#stable
 
-- Now log-in/sign-up to your chess.com account using normal browser at least once as chess.com blocked sign-up request from automated controlled browser like selenium
+- Create a 'driver' folder and add the chrome driver inside. Make sure to make it executable if using linux/macOS. 
 
 ---
 
@@ -70,7 +70,7 @@ This project uses Selenium + ChromeDriver to capture the live chess board from c
 python main.py
 ```
 
-- It now supposed to open a chrome/chromium browser in selenium controlled mode. Now you can open chess.com, and choose play with a bot first to test the engine suggestions. Once you or your opponet made a move, the console terminal should output like this below to give next move suggestion and display the current state of board:
+- It now supposed to open a chrome/chromium browser in selenium controlled mode. Now you can open chess.com, and choose play with a bot first to test the engine suggestions using a guest account. You can tweak to use your real account but this project does not cover that. Once you or your opponet made a move, the console terminal should output like this below to give next move suggestion and display the current state of board:
 
 ![alt text](image.png)
 

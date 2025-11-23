@@ -9,17 +9,26 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+#Get paths from .env
+chrome_driver_path = os.getenv("CHROMEDRIVER_PATH")
+chrome_user_data_dir = os.getenv("CHROME_USER_DATA_DIR")
+chrome_profile_dir = os.getenv("CHROME_PROFILE_DIR", "Default")  # Default fallback
 
 # Setup ChromeDriver
-chrome_driver_path = "./drivers/chromedriver-linux64/chromedriver"
 service = Service(executable_path=chrome_driver_path)
 options = Options()
 options.add_argument("--disable-gpu")
 options.add_argument("--disable-software-rasterizer")
 options.add_argument("--disable-dev-shm-usage")
 options.add_argument("--no-sandbox")
-options.add_argument("--user-data-dir=/home/alyas/project/chess-analyzer/chrome-profile")
-options.add_argument("--profile-directory=Default")
+options.add_argument(f"--user-data-dir={chrome_user_data_dir}")
+options.add_argument(f"--profile-directory={chrome_profile_dir}")
+
 
 driver = webdriver.Chrome(service=service, options=options)
 driver.get("https://www.chess.com")  # navigate to homepage or a specific game URL
@@ -83,7 +92,7 @@ def read_board():
 
 
 # Initialize Stockfish
-engine_path = "./stockfish/stockfish-ubuntu-x86-64-avx2"
+engine_path = "./stockfish/stockfish/stockfish-ubuntu-x86-64-avx2"
 engine = chess.engine.SimpleEngine.popen_uci(engine_path)
 
 # Helper: Check if board has both kings

@@ -2,3 +2,4 @@ python-chess
 PyQt5   # or Tkinter for GUI if developing own chess gui
 selenium   # for browser automation if needed
 opencv-python   # optional, for screen capture method
+dotenv
